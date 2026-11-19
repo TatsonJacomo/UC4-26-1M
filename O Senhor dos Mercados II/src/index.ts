@@ -1,5 +1,9 @@
 import * as readline from "readline-sync"
-import { Persongem } from "./Personagem";
+import { Personagem } from "./Personagem";
+import { Guerreiro } from "./Guerreiro";
+import { Guardiao } from "./Guardiao";
+import { Arqueiro } from "./Arqueiro";
+
 
 // let executando:boolean = true;
 
@@ -32,14 +36,14 @@ import { Persongem } from "./Personagem";
 
 
 // Instancie, inicialmente, Seu Zé, Fredo, Samuel e Diegolas.
-const seuZe = new Persongem("Seu Zé", 100, 100, 250, 80)
-const fredo = new Persongem("Fredo", 100, 100, 300, 45)
-const samuel = new Persongem("Samuel", 80, 150, 61, 86)
-const diegolas = new Persongem("Diegolas", 45, 70, 150, 18)
+const seuZe = new Personagem("Seu Zé", 100, 100, 250, 80)
+const fredo = new Personagem("Fredo", 100, 100, 300, 45)
+const samuel = new Personagem("Samuel", 80, 150, 61, 86)
+const diegolas = new Personagem("Diegolas", 45, 70, 150, 18)
 
 
-// O menu deve permitir visualizar os membros da Sociedade e seus atributos.
-const sociedade:Persongem[] = [
+// 01 O menu deve permitir visualizar os membros da Sociedade e seus atributos.
+const sociedade:Personagem[] = [
     seuZe,
     fredo,
     samuel,
@@ -53,7 +57,7 @@ sociedade.forEach((personagem) => {
     personagem.exibirStatus()
 })
 
-// Teste situações extremas: dano maior que a vida, cura exagerada e valores negativos.
+// 02 Teste situações extremas: dano maior que a vida, cura exagerada e valores negativos.
 console.log("==== STATUS INICIAL ====")
 seuZe.exibirStatus()
 
@@ -73,16 +77,58 @@ console.log("\nEstá vivo?", seuZe.estaVivo())
 
 
 
+// 03 Seu Zé, Diegolas e Samuel devem compartilhar uma base, mas funcionar como personagens diferentes.
+
+const Ze = new Guerreiro("Seu Zé")
+const fredoo = new Arqueiro("Fredo");
+const diegoolas = new Guerreiro("Diegolas");
+const samueel = new Guardiao("Samuel");
+
+Ze.exibirStatus();
+fredoo.exibirStatus();
+diegoolas.exibirStatus();
+samueel.exibirStatus();
 
 
 
 
 
+// 04 Uma mesma opção do menu deve executar ataques diferentes, de acordo com o herói selecionado.
+const inimigo = new Personagem(
+    "Fiscal de Preços",
+    200,
+    200,
+    15,
+    5
+);
+
+// Coleção de personagens
+const Sociedade:Personagem[] = [Ze, fredoo, samueel];
+
+// Todos executam o mesmo método
+for (const heroi of sociedade) {
+    heroi.atacar(inimigo);
+}
+
+inimigo.exibirStatus();
 
 
 
+// 05
+console.log("=== TESTE DAS INTERFACES ===");
 
+// Guerreiro
+Ze.equipar("Facão de Cortar Salame");
+Ze.usarHabilidadeEspecial();
 
+// Arqueiro
+fredoo.usarHabilidadeEspecial();
+
+// Guardião
+samueel.curarAliado(Ze);
+
+// Ver status
+Ze.exibirStatus();
 
 
 
