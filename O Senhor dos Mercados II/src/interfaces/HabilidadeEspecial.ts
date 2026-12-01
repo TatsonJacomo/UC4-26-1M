@@ -1,3 +1,5 @@
+import { Personagem } from "../Personagem";
+
 export interface HabilidadeEspecial {
-    usarHabilidadeEspecial():void
+    usarHabilidadeEspecial(inimigo:Personagem):void;
 }
