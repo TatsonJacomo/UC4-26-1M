@@ -26,7 +26,7 @@ export class Guardiao extends Personagem implements Curavel {
         }
 
         // 07 Calcula o dano considerando a defesa do inimigo
-        const dano = Math.max(0, this.ataque + 5 - inimigo.defesa)
+        const dano = Math.max(0, this.ataque + 15 - inimigo.defesa)
 
         console.log(`${this.nome} atacou com seu escudo!`)
 

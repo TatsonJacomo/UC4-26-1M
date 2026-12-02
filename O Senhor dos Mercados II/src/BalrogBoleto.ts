@@ -7,8 +7,8 @@ export class BalrogBoleto extends Personagem {
             "Balrog do Boleto",
             250,
             250,
-            35,
+            40,
             20
-        );
+        )
     }
 }
